@@ -1,4 +1,4 @@
-;2005/08/17
+;2005/08/30
 
 	SPEED=1000
 	TIME=0
@@ -74,6 +74,7 @@
 	FONT "",36
 	MES ""+SPEED.1+"."+SPEED.2+"%"
 
+
 	MCI "status speedplay position"
 	TIME.0=stat/1000
 	TIME.1=stat\1000
@@ -90,16 +91,19 @@
 	BOXF 0,0,255,20
 	SYSFONT 0
 	COLOR 0,255,255
-	MES ""+TIME.2+":"+TIME.3+"."+TIME.1+"A"
+	MES ""+TIME.2+":"+TIME.3+"."+TIME.1+""
 	LINE 0,21,TIME.1/2,21
 	LINE 0,23,TIME.3*8,23
-	LINE 0,25,TIME.2+8,25
 	COLOR 0,0,0
 	LINE TIME.1/2,21,799,21
 	LINE TIME.3*8,23,799,23
-	LINE TIME.2*8,25,799,25
+	MCI "status speedplay input"
+	A=refstr
+	B=stat
+	POS 100,0
+	MES refstr+stat
 	GSEL 0
-
+	;J:\MPEGAV\AVSEQ14.DAT
 	LINE 112,0,112,48
 	REDRAW 1
 	WAIT 1
