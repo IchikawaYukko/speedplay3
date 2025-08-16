@@ -1,11 +1,11 @@
-;2003/09/08
+;2005/08/17
 
 	SPEED=1000
 	TIME=0
 	ONEXIT *ENDING
 	WIDTH 608,288
 	CLS 4
-	TITLE "Speedplay.exe Ver1.0"
+	TITLE "Speedplay.exe Ver1.1"
 
 	POS 0,48
 	BUTTON "çƒê∂",*PLAY
@@ -87,10 +87,17 @@
 	GSEL 2
 	POS 0,0
 	COLOR 0,0,0
-	BOXF 0,0,255,40
+	BOXF 0,0,255,20
 	SYSFONT 0
 	COLOR 0,255,255
-	MES ""+TIME.2+":"+TIME.3+"."+TIME.1+""
+	MES ""+TIME.2+":"+TIME.3+"."+TIME.1+"A"
+	LINE 0,21,TIME.1/2,21
+	LINE 0,23,TIME.3*8,23
+	LINE 0,25,TIME.2+8,25
+	COLOR 0,0,0
+	LINE TIME.1/2,21,799,21
+	LINE TIME.3*8,23,799,23
+	LINE TIME.2*8,25,799,25
 	GSEL 0
 
 	LINE 112,0,112,48
@@ -207,7 +214,7 @@
 	MCI "set speedplay speed "+speed
 	GOTO *LOOP_
 *VERINFO
-	DIALOG "Speedplay.exe Ver1.0\nCopyringht 2001-2004 fuwuyuan",0,"Speedplay.exe Ver1.0"
+	DIALOG "Speedplay.exe Ver1.1\nCopyringht 2001-2004 fuwuyuan",0,"Speedplay.exe Ver1.0"
 	GOTO *LOOP_
 *ENDING
 	MCI "close speedplay"
