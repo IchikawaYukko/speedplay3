@@ -1,11 +1,11 @@
-;2005/08/30
+;2006/10/16 22:34 JST
 
 	SPEED=1000
 	TIME=0
 	ONEXIT *ENDING
 	WIDTH 608,288
 	CLS 4
-	TITLE "Speedplay.exe Ver1.1"
+	TITLE "Speedplay Version 2"
 
 	POS 0,48
 	BUTTON "çƒê∂",*PLAY
@@ -74,7 +74,6 @@
 	FONT "",36
 	MES ""+SPEED.1+"."+SPEED.2+"%"
 
-
 	MCI "status speedplay position"
 	TIME.0=stat/1000
 	TIME.1=stat\1000
@@ -91,19 +90,16 @@
 	BOXF 0,0,255,20
 	SYSFONT 0
 	COLOR 0,255,255
-	MES ""+TIME.2+":"+TIME.3+"."+TIME.1+""
+	MES ""+TIME.2+":"+TIME.3+"."+TIME.1
 	LINE 0,21,TIME.1/2,21
 	LINE 0,23,TIME.3*8,23
+	LINE 0,25,TIME.2+8,25
 	COLOR 0,0,0
 	LINE TIME.1/2,21,799,21
 	LINE TIME.3*8,23,799,23
-	MCI "status speedplay input"
-	A=refstr
-	B=stat
-	POS 100,0
-	MES refstr+stat
+	LINE TIME.2*8,25,799,25
 	GSEL 0
-	;J:\MPEGAV\AVSEQ14.DAT
+
 	LINE 112,0,112,48
 	REDRAW 1
 	WAIT 1
@@ -120,7 +116,7 @@
 *OPEN
 	MCI "close speedplay"
 	GSEL 2,-1
-	DIALOG "DAT;MPG;MP3;WAV;AVI",16,"Video/Audio"
+	DIALOG "*",16,"Video/Audio"
 	IF stat=0 : GOTO *LOOP_
 	MCI "open \""+refstr+"\" type MpegVideo alias speedplay"
 	MCI "window speedplay handle "+WIN.13
@@ -218,7 +214,7 @@
 	MCI "set speedplay speed "+speed
 	GOTO *LOOP_
 *VERINFO
-	DIALOG "Speedplay.exe Ver1.1\nCopyringht 2001-2004 fuwuyuan",0,"Speedplay.exe Ver1.0"
+	DIALOG "Speedplay Version 2\nCopyringht 2001-2006 fuwuyuan",0,"Speedplay Ver 2"
 	GOTO *LOOP_
 *ENDING
 	MCI "close speedplay"
